@@ -2,7 +2,7 @@
 
 <div align="center">
 
-# ⚡ Omni-Ad Nexus
+# Omni-Ad Nexus
 **Autonomous AI Advertising, Product Syndication & Digital Marketing SaaS Platform**
 
 [![Security Audit](https://shields.io)](./SECURITY.md)
@@ -16,7 +16,7 @@
 
 ---
 
-## 🚀 Overview
+## Overview
 
 **Omni-Ad Nexus** is an autonomous, multi-tenant full-stack platform designed for brands, merchants, and agencies. Users can register self-service accounts, **pull** existing catalogs or **push** brand-new product launches, and let autonomous AI agents generate high-converting **video ads, neural voiceovers, multi-size banners, and SEO blog content**—then deploy and optimize campaigns across global ad networks automatically.
 
@@ -24,21 +24,21 @@
 
 ---
 
-## ✨ Core Features
+## Core Features
 
-* **🔐 Multi-Tenant Accounts & Encrypted Vault:** Self-service user registration, RBAC (`OWNER`, `ADMIN`, `MARKETER`, `VIEWER`), TOTP 2FA, and an **AES-256-GCM** encrypted vault for third-party ad network OAuth tokens.
-* **🔄 New & Legacy Product Push/Pull Engine:** Import products via REST/GraphQL APIs, CSV feeds, or store webhooks. Automatically tags **New Launches** vs. **Legacy Stock** and assigns an **AI Impact Score (`0–100`)**.
+* ** Multi-Tenant Accounts & Encrypted Vault:** Self-service user registration, RBAC (`OWNER`, `ADMIN`, `MARKETER`, `VIEWER`), TOTP 2FA, and an **AES-256-GCM** encrypted vault for third-party ad network OAuth tokens.
+* ** New & Legacy Product Push/Pull Engine:** Import products via REST/GraphQL APIs, CSV feeds, or store webhooks. Automatically tags **New Launches** vs. **Legacy Stock** and assigns an **AI Impact Score (`0–100`)**.
 * **🎬 Autonomous AI Creative & SEO Studio:**
   * **Multi-Ratio Banners:** `1:1`, `9:16`, and `16:9` ad creatives tailored to product categories.
   * **Video & Audio Ads:** Hook-driven scripts, HD AI voiceover synthesis, and short-form vertical video rendering.
   * **Automated SEO & Blogging:** Long-form SEO articles, keyword clustering, and `Product` + `Article` JSON-LD structured data.
-* **🌍 Worldwide Ad Network Syndication:** Unified adapters for **Meta, Google Ads, TikTok, YouTube, LinkedIn, and X** with automated A/B testing and budget reallocation.
-* **🛡️ Hardware, Network & Firmware Security:** SSRF-hardened URL ingestion, Redis rate limiting, automated GitHub SAST/secret scanning, and **SHA-256 + SBOM verification** for hardware/IoT product listings.
-* **💳 Customer Billing & Monetization:** Stripe subscription tiers, AI credit wallets, and metered ad-spend billing.
+* ** Worldwide Ad Network Syndication:** Unified adapters for **Meta, Google Ads, TikTok, YouTube, LinkedIn, and X** with automated A/B testing and budget reallocation.
+* ** Hardware, Network & Firmware Security:** SSRF-hardened URL ingestion, Redis rate limiting, automated GitHub SAST/secret scanning, and **SHA-256 + SBOM verification** for hardware/IoT product listings.
+* ** Customer Billing & Monetization:** Stripe subscription tiers, AI credit wallets, and metered ad-spend billing.
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```text
 [Next.js 15 Dashboard] ──(HTTPS / REST)──> [FastAPI Gateway & Auth]
@@ -55,7 +55,7 @@
 
 ---
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```text
 omni-ad-nexus/
@@ -78,7 +78,7 @@ omni-ad-nexus/
 
 ---
 
-## ⚡ Quick Start
+## Quick Start
 
 ### 1. Start Local Infrastructure
 ```bash
