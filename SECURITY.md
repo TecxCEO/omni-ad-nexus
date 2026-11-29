@@ -1,0 +1,1 @@
+Covers web/API security (OWASP Top 10, OAuth2/JWT auth, RBAC, rate limiting, encrypted API vaults for user ad accounts), network security (TLS 1.3, CORS, CSP headers, DDoS protection), and firmware/IoT product verification (cryptographic signature verification and SBOM validation when users upload hardware/firmware product listings).
