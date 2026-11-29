@@ -1,0 +1,1 @@
+Instructs the AI agent on how to operate autonomously. It enforces a strict rule against single-HTML prototypes, requires Test-Driven Development (TDD), and tells the agent to check off items in TASKS.md one by one after running build and security checks.
