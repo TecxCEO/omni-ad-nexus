@@ -1,0 +1,62 @@
+name: Automated AppSec & Supply Chain Audit
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  secret-and-sast-scan:
+    name: Secret Detection & Static Code Analysis
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan for Hardcoded Secrets (Gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run Semgrep SAST (OWASP Top 10 & API Security)
+        uses: semgrep/semgrep-action@v1
+        with:
+          config: >-
+            p/owasp-top-ten
+            p/typescript
+            p/python
+            p/jwt
+
+  dependency-audit:
+    name: Dependency & SBOM Vulnerability Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Audit Frontend & Shared Packages
+        run: |
+          if [ -f "package.json" ]; then npm audit --audit-level=high; fi
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Audit Backend Python Dependencies
+        run: |
+          pip install pip-audit
+          if [ -f "apps/api/requirements.txt" ]; then pip-audit -r apps/api/requirements.txt; fi
+          
