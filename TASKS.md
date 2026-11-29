@@ -1,0 +1,1 @@
+A numbered milestone list (Phase 1: Auth & Database -> Phase 2: Product Push/Pull Engine -> Phase 3: AI Ad & Media Generator -> Phase 4: Worldwide Ad Network Publishing -> Phase 5: Stripe Billing & Security Audit) that guides the AI coder from an empty repo to a live app.
