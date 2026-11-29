@@ -1,6 +1,7 @@
 # omni-ad-nexus
 
 
+open the repo in your AI coding agent and tell it: "Read AGENTS.md and execute TASKS.md sequentially.
 ```
 omni-ad-nexus/
 ├── .ai/                              # Modular AI Agent Skills & Rules
