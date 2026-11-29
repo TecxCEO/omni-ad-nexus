@@ -31,3 +31,21 @@ omni-ad-nexus/
 ├── docker-compose.yml                # Local Postgres, Redis & MinIO (media storage)
 └── .env.example                      # Required API keys (Stripe, LLMs, Ad Networks)
 ```
+
+Recommended Open-Source GitHub Repositories to Connect
+
+To give your AI coder even stronger capabilities without reinventing the wheel, you can install or reference these proven open-source repositories alongside your project:
+• Agent Skills & Guardrails: ComposioHQ / awesome-claude-skills or obra / superpowers — Gives your coding agent structured test-driven development (TDD) and systematic debugging workflows.
+"https://github.com/ComposioHQ/awesome-claude-skills.git"
+
+• Codebase Mapping: Graphify-Labs / graphify — Turns your growing monorepo into a queryable knowledge graph so the AI understands how database schemas, APIs, and UI components connect.
+
+https://github.com/Graphify-Labs/graphify.git
+
+• UI/UX Design Systems: jangtrinh / awesome-ai-design — Provides DESIGN.md templates and UI/UX rules so your platform looks like a polished commercial SaaS product.
+
+https://github.com/jangtrinh/awesome-ai-design.git
+
+• Workflow Orchestration: n8n-io / n8n or langgenius / dify — Useful if you want visual, self-hosted agent pipelines to connect your platform to 400+ external social media and marketing APIs.
+
+https://github.com/n8n-io/n8n.git
