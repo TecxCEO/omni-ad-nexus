@@ -1,0 +1,1 @@
+Specifies the exact tech stack (e.g., Next.js + TypeScript for UI, Python FastAPI or Node.js for AI workers, PostgreSQL for data, Redis/BullMQ for background ad rendering, and Stripe for customer billing).
