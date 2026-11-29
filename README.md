@@ -49,3 +49,11 @@ https://github.com/jangtrinh/awesome-ai-design.git
 • Workflow Orchestration: n8n-io / n8n or langgenius / dify — Useful if you want visual, self-hosted agent pipelines to connect your platform to 400+ external social media and marketing APIs.
 
 https://github.com/n8n-io/n8n.git
+
+## How to Launch Your AI Coder
+
+Open the repository inside your AI coding agent (such as Claude Code, Cursor, or GitHub Copilot Workspace) and give it this single prompt:
+
+```
+"Read AGENTS.md, PRD.md, ARCHITECTURE.md, DESIGN.md, and SECURITY.md. Start local infrastructure with docker-compose up -d, then execute TASKS.md from Phase 1 through Phase 7. Do not build single-HTML demos; build the complete full-stack Next.js and FastAPI platform, verify builds and tests at every phase, and commit each completed milestone."
+```
