@@ -1,0 +1,169 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [pgvector(map: "vector")]
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  MARKETER
+  VIEWER
+}
+
+enum ProductLifecycle {
+  NEW_LAUNCH
+  LEGACY_STOCK
+  CLEARANCE
+}
+
+enum AssetType {
+  BANNER_1_1
+  BANNER_9_16
+  BANNER_16_9
+  VIDEO_SHORT
+  AUDIO_VOICEOVER
+  SEO_BLOG_POST
+}
+
+enum AdNetwork {
+  META
+  GOOGLE_ADS
+  TIKTOK
+  YOUTUBE
+  LINKEDIN
+  X_TWITTER
+}
+
+model User {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  passwordHash   String?
+  fullName       String
+  twoFactorSecret String?
+  twoFactorEnabled Boolean @default(false)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  memberships    WorkspaceMember[]
+  auditLogs      SecurityAuditLog[]
+}
+
+model Workspace {
+  id                 String   @id @default(cuid())
+  name               String
+  slug               String   @unique
+  stripeCustomerId   String?  @unique
+  subscriptionTier   String   @default("STARTER") // STARTER, PRO, AGENCY
+  aiCreditsBalance   Int      @default(100)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  members            WorkspaceMember[]
+  products           Product[]
+  adAccounts         ConnectedAdAccount[]
+  campaigns          AdCampaign[]
+  auditLogs          SecurityAuditLog[]
+}
+
+model WorkspaceMember {
+  id          String    @id @default(cuid())
+  userId      String
+  workspaceId String
+  role        Role      @default(OWNER)
+
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, workspaceId])
+}
+
+model ConnectedAdAccount {
+  id               String    @id @default(cuid())
+  workspaceId      String
+  network          AdNetwork
+  externalAccountId String
+  encryptedToken   String    // AES-256-GCM encrypted OAuth access/refresh token
+  iv               String    // Initialization vector for decryption
+  isActive         Boolean   @default(true)
+  createdAt        DateTime  @default(now())
+
+  workspace        Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model Product {
+  id                 String           @id @default(cuid())
+  workspaceId        String
+  externalSku        String?
+  sourcePlatform     String           // e.g., "SHOPIFY", "WOOCOMMERCE", "API_PUSH", "CSV"
+  title              String
+  description        String           @db.Text
+  price              Decimal          @db.Decimal(10, 2)
+  currency           String           @default("USD")
+  lifecycle          ProductLifecycle @default(NEW_LAUNCH)
+  impactScore        Float            @default(0.0) // 0 to 100 AI-calculated viral/margin score
+  
+  // Security & Hardware/Firmware Verification Fields
+  isHardwareProduct  Boolean          @default(false)
+  firmwareSha256     String?
+  sbomVerified       Boolean          @default(false)
+  
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  workspace          Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  generatedAssets    GeneratedAsset[]
+  campaigns          AdCampaign[]
+
+  @@index([workspaceId, lifecycle, impactScore])
+}
+
+model GeneratedAsset {
+  id          String    @id @default(cuid())
+  productId   String
+  type        AssetType
+  storageUrl  String?   // S3/MinIO URL for video, audio, or banner image
+  textContent String?   @db.Text // Blog HTML/Markdown, video script, or ad copy
+  seoMetadata Json?     // Title tag, meta description, JSON-LD schema, keywords
+  createdAt   DateTime  @default(now())
+
+  product     Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model AdCampaign {
+  id               String    @id @default(cuid())
+  workspaceId      String
+  productId        String
+  network          AdNetwork
+  externalCampaignId String?
+  status           String    @default("DRAFT") // DRAFT, ACTIVE, PAUSED, COMPLETED
+  dailyBudget      Decimal   @db.Decimal(10, 2)
+  autonomousMode   Boolean   @default(true) // AI auto-adjusts bids & creatives
+  impressions      Int       @default(0)
+  clicks           Int       @default(0)
+  conversions      Int       @default(0)
+  spend            Decimal   @default(0.00) @db.Decimal(10, 2)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  workspace        Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  product          Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model SecurityAuditLog {
+  id          String   @id @default(cuid())
+  workspaceId String?
+  userId      String?
+  action      String   // e.g., "API_KEY_ROTATED", "FIRMWARE_HASH_VERIFIED", "LOGIN_2FA"
+  ipAddress   String?
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  workspace   Workspace? @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+  user        User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
